@@ -247,3 +247,90 @@ If the included element is an instance of Matreshka:
 this.push(new Matreshka());
 this[0].trigger('someevent');
 ```
+
+Or, in case the included element is an ordinary object or an instance of Matreshka:
+
+```js
+this.push({});
+MK.trigger(this[0], 'someevent');
+```
+
+## Example 3
+Let’s go deeper. Suppose we have “a” property that contains an object with “b” property, in which ``someevent`` event must be fired. In this case properties are separated by a dot:
+
+```js
+this.on('a.b@someevent', handler);
+this.a.b.trigger('someevent');
+//or
+MK.trigger(this.a.b, 'someevent');
+```
+
+## Example 4
+We have “a” property which is a collection. We want to listen to ``someevent`` event that must be fired in some element included in this collection. Combine examples (2) and (3).
+
+```js
+this.on('a.*@someevent', handler);
+this.a[0].trigger('someevent');
+//or
+MK.trigger(this.a[0], 'someevent');
+```
+
+## Example 5
+We have a collection containing objects with “a” property which is an object. We want to add a handler to all objects we have with “a” key in each element of the collection:
+
+```js
+this.on('*.a@someevent', handler);
+this[0].a.trigger('someevent');
+//or
+MK.trigger(this[0].a, 'someevent');
+```
+
+## Example 6
+
+![](https://cdn-images-1.medium.com/max/800/0*14YRlzm6qlo9sfkv.)
+
+We have a collection which items have “a” property that is a collection. In its turn, the “a” includes items containing “b” property which is an object. We want to catch ``someevent`` in all “b” objects:
+
+```js
+this.on('*.a.*.b@someevent', handler);
+this[0].a[0].b.trigger('someevent');
+//or
+MK.trigger(this[0].a[0].b, 'someevent');
+```
+
+## Example 7. Various combinations
+Besides custom events, you can use the ones which are built in Matreshka as well. Instead of ``someevent`` you can use ``change:KEY`` event described above or ``modify`` which allows to listen to any changes in MK.Object or MK.Array.
+
+```js
+// in “a” object there’s “b” object,
+// in which we listen to changes of “c” property.
+this.on('a.b@change:c', handler);
+// “a” object is a collection of collections
+// we want to catch changes
+//(adding/removing/resorting of elements) of the last-named.
+this.on('a.*@modify', handler);
+```
+
+Let me remind you that delegated events are added dynamically. On declaring a handler any branch of the way may be absent. If anything is overridden in the object tree, the binding to the old value is disrupted and a new one is created with a new value:
+
+```js
+this.on('a.b.c.d@someevent', handler);
+this.a.b = {c: {d: {}}};
+MK.trigger(this.a.b.c.d, 'someevent');
+```
+
+# DOM events
+
+Matreshka is known to allow the binding of DOM element on the page to some Matreshka’s instance property or an ordinary object implementing one-way or two-way data binding:
+
+```js
+this.bindNode('x', '.my-node');
+//or
+MK.bindNode(object, 'x', '.my-node');
+```
+
+[More detailed information about bindNode method](http://matreshka.io/#!Matreshka-bindNode).
+
+Before or after the declaration of the binding you can create a handler that listens to DOM events of the bound element. The syntax is as follows: ``DOM_EVENT::KEY``, where ``DOM_EVENT`` is DOM or jQuery event, and ``KEY`` is a key of a bound property. ``DOM_EVENT`` and ``KEY`` are separated by a double colon.
+
+```js
