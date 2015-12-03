@@ -334,3 +334,94 @@ MK.bindNode(object, 'x', '.my-node');
 Before or after the declaration of the binding you can create a handler that listens to DOM events of the bound element. The syntax is as follows: ``DOM_EVENT::KEY``, where ``DOM_EVENT`` is DOM or jQuery event, and ``KEY`` is a key of a bound property. ``DOM_EVENT`` and ``KEY`` are separated by a double colon.
 
 ```js
+this.on('click::x', function(evt) {
+  evt.preventDefault();
+});
+```
+
+The object of original DOM event is under “domEvent” key of the event object passed to the handler. Besides, there are several properties and methods available in the object so as not to address domEvent every time: “preventDefault”, “stopPropagation”, “which”, “target” and some other properties (“key”, “node”, “$nodes”, “self”).
+
+This opportunity is syntactic sugar over ordinary DOM and jQuery events and the code below does the same things as the previous one:
+
+```js
+$('.my-node').on('click', function(evt) {
+  evt.preventDefault();
+});
+```
+
+## Delegated DOM events
+Event declaring from the example above requires binding declaring. You must take two steps: call “bindNode” method and declare the event as such. It isn’t always convenient because there are often some cases when DOM node isn’t used anywhere except the only DOM event. For this case there is another syntax variant of DOM events which looks like ``DOM_EVENT::KEY(SELECTOR)``. In this case ``KEY`` is some key bound to some DOM node. And ``SELECTOR`` is a selector of DOM node that is included into the one bound to ``KEY``.
+
+HTML:
+```html
+<div class="my-node">
+ <span class="my-inner-node"></span>
+</div>
+```
+JS:
+```js
+this.bindNode('x', '.my-node');
+this.on('click::x(.my-inner-node)', handler);
+```
+
+## Delegated DOM events inside a sandbox
+
+If we need to create a handler for some element included into a sandbox, a little simplified ``DOM_EVENT::(SELECTOR)`` syntax is used.
+
+Let me remind you that a sandbox limits the influence of Matreshka’s instance or a custom object to one element in your web application. For example, if there are several widgets on the page and each widget is driven by its class, it’s highly recommended to set a sandbox for each class referring to the root element of the widget which this class has influence on.
+
+```js
+this.bindNode('sandbox', '.my-node');
+this.on('click::(.my-inner-node)', handler);
+```
+
+This code does absolutely the same thing:
+
+```js
+this.on('click::sandbox(.my-inner-node)', handler);
+```
+
+# Events of Matreshka.Object class
+
+Remember MK.Object is a class that is responsible for data of a key-value type. Besides, it can be used as a model in [MK.Array](http://matreshka.io/#!Matreshka.Array) class (as well as MK.Array which allows to create collections of collections). You can read more about this class [in documentation](http://ru.matreshka.io/#!Matreshka.Object).
+
+On every changing of properties which are responsible for data, ``modify`` event is fired.
+
+```js
+this.on('modify', handler);
+```
+
+In this easy way you can listen to all data changing instead of a manual property listening.
+
+# Events of Matreshka.Array class
+Everything is much more interesting with an array. [MK.Array](http://matreshka.io/#!Matreshka.Array) includes lots of useful events which give an opportunity to find out what has happened in the collection: an item insertion, an item removing, resorting, which method has been called...
+
+Let me remind you that MK.Array is a class which is responsible for the implementation of collections in Matreshka framework. The class completely duplicates the methods of built-in [Array.prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype), and a programmer doesn’t have to think which method to call in order to add or remove something. The information you should know about MK.Array events:
+
+- On calling the methods which have been borrowed from Array.prototype, the corresponding event (``push``, ``splice``, ``pop``...) is fired
+- On inserting items into the array, ``add`` and ``addone`` events are fired. Using the first one, an array of inserted items gets to “added” property of an event object. Using the second one, one inserted item gets to “added” property, and the event is fired so many times according to how many items have been added.
+- On removing items the same logic is used: ``remove`` is fired passing an array of removed items to “removed” property of an event object, and ``removeone`` is fired on each removed item, passing one removed element to property “removed”.
+- On any modifications of collection, ``modify`` event is fired. I. е. to catch ``remove`` and ``add`` events separately isn’t obligatory.
+
+Some examples from the documentation:
+
+```js
+this.on('push', function(evt) {
+  console.log(evt.args); // [1,2,3]
+});
+
+this.on('add', function(evt) {
+  console.log(evt.added); // [1,2,3]
+});
+// the handler will launch thrice,
+// as three new elements have been added to the array
+this.on('addone', function(evt) {
+  console.log(evt.added); // 1 … 2 … 3
+});
+this.push(1, 2, 3);
+```
+
+In order not to copy the whole documentation here, please refer to [MK.Array documentation](http://matreshka.io/#!Matreshka.Array) on your own.
+That’s all for now.
+
+
