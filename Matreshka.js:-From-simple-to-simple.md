@@ -38,7 +38,7 @@ First, let’s create an HTML file.
 </html>
 ```
 
-Now let’s create a JS file — *js/app.js* with the following content:
+Now let’s create a JS file — **js/app.js** with the following content:
 
 ```js
 var Application = Class({
@@ -46,18 +46,18 @@ var Application = Class({
     constructor: function() {
 
         // bind x property to the text field
-        this.bindNode( 'x', '.my-input' );
+        this.bindNode('x', '.my-input');
 
         // bind x property and block to my-output class
-        this.bindNode( 'x', '.my-output', {
-            setValue: function( v ) {
+        this.bindNode('x', '.my-output', {
+            setValue: function(v) {
                 this.innerHTML = v;
             }
         });
 
         // if х property has been changed, display it in the console
-        this.on( 'change:x', function() {
-            console.log( 'x has been changed to' + this.x );
+        this.on('change:x', function() {
+            console.log('x has been changed to' + this.x);
         });
     }
 });
@@ -72,11 +72,13 @@ app.x = "Wow!";
 ```
 
 As you may notice, three things have happened:
+
 1. The input field value has been updated
 1. The content of HTML block has been updated
 1. The information about ``x`` being changed, has been displayed in the console
 
 On the text entering the text field:
+
 1. ``x`` property has been updated
 1. The content of HTML block has been updated
 1. The information about ``x`` being changed, has been displayed in the console
