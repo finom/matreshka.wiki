@@ -386,7 +386,7 @@ this.on('click::sandbox(.my-inner-node)', handler);
 
 # Events of Matreshka.Object class
 
-Remember ``MK.Object`` is a class that is responsible for data of a key-value type. Besides, it can be used as a model in [MK.Array](http://matreshka.io/#!Matreshka.Array) class (as well as MK.Array which allows to create collections of collections). You can read more about this class [in documentation](http://ru.matreshka.io/#!Matreshka.Object).
+Remember ``MK.Object`` is a class that is responsible for data of a key-value type. Besides, it can be used as a model in [MK.Array](http://matreshka.io/#!Matreshka.Array) class (as well as ``MK.Array`` which allows to create collections of collections). You can read more about this class [in documentation](http://ru.matreshka.io/#!Matreshka.Object).
 
 On every changing of properties which are responsible for data, ``"modify"`` event is fired.
 
