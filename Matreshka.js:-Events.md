@@ -341,7 +341,7 @@ this.on('click::x', function(evt) {
 });
 ```
 
-The object of original DOM event is under ``"domEvent"`` key of the event object passed to the handler. Besides, there are several properties and methods available in the object so as not to address ``"domEvent"`` every time: ``"preventDefault"``, ``"stopPropagation", ``"which"``, ``"target"`` and some other properties (``"key"``, ``"node"``, ``"$nodes"``, ``"self"``).
+The object of original DOM event is under ``"domEvent"`` key of the event object passed to the handler. Besides, there are several properties and methods available in the object so as not to address ``"domEvent"`` every time: ``"preventDefault"``, ``"stopPropagation"``, ``"which"``, ``"target"`` and some other properties (``"key"``, ``"node"``, ``"$nodes"``, ``"self"``).
 
 This opportunity is syntactic sugar over ordinary DOM and jQuery events and the code below does the same things as the previous one:
 
