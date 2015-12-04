@@ -266,7 +266,7 @@ At the beginning, as usual, let’s create HTML layout.
     <th>Email</th>
     <th>Phone</th>
   </thead>
-  <tbody><!- the list of users will be here -></tbody>
+  <tbody><!-- the list of users will be here --></tbody>
 </table>
 ```
 
