@@ -1,1 +1,3 @@
-Welcome to the matreshka wiki!
+Welcome to the Matreshka wiki!
+
+The official documentation is placed on [matreshka.io](//matreshka.io). This wiki contains some article which didn't find a place on the website :)
