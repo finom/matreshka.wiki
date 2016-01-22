@@ -1,4 +1,7 @@
 Welcome to the Matreshka wiki!
 
-The official documentation is placed on [matreshka.io](https:////matreshka.io). This wiki contains some article which didn't find a place on the website :)
+The official documentation is placed on [[//matreshka.io|matreshka.io]]. This wiki contains some article which didn't find a place on the website :)
 
+- [[https://github.com/matreshkajs/matreshka/wiki/10-reasons-to-try-Matreshka|10 reasons to try Matreshka]]
+- [[https://github.com/matreshkajs/matreshka/wiki/Matreshka.js:-Events|Matreshka.js: Events]]
+- [[https://github.com/matreshkajs/matreshka/wiki/Matreshka.js:-From-simple-to-simple|Matreshka.js: From simple to simple]]
