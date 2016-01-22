@@ -1,6 +1,6 @@
 Welcome to the Matreshka wiki!
 
-The official documentation is placed on [[matreshka.io|http://matreshka.io]]. This wiki contains some article which didn't find a place on the website :)
+The official documentation is placed on [[matreshka.io|http://matreshka.io]]. This wiki contains some articles which didn't find a place on the website :)
 
 [[10 reasons to try Matreshka|https://github.com/matreshkajs/matreshka/wiki/10-reasons-to-try-Matreshka]]
 
