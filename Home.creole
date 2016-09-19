@@ -1,5 +1,3 @@
-Welcome to the Matreshka wiki!
-
 The official documentation lives at [[matreshka.io|http://matreshka.io]]. This wiki contains some articles which didn't find a place on the website :)
 
 [[Matreshka.js: Events|https://github.com/matreshkajs/matreshka/wiki/Matreshka.js:-Events]]
