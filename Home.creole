@@ -1,5 +1,1 @@
-The official documentation lives at [[matreshka.io|http://matreshka.io]]. This wiki contains some articles which didn't find a place on the website :)
-
-[[Matreshka.js: Events|https://github.com/matreshkajs/matreshka/wiki/Matreshka.js:-Events]]
-
-[[Matreshka.js: From simple to simple|https://github.com/matreshkajs/matreshka/wiki/Matreshka.js:-From-simple-to-simple]]
+The articles now live at this repository: https://github.com/matreshkajs/examples-and-tutorials. This Wiki will be closed soon.
